@@ -1,0 +1,424 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TidyStage — Local Review Bundler</title>
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <div id="app" class="app-shell">
+    <!-- Left Sidebar -->
+    <aside id="sidebar" class="sidebar" aria-label="Locations and Review Bundle">
+      <div class="sidebar-header">
+        <div class="brand">
+          <div class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M21 8v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8"/>
+              <path d="M23 3H1v5h22V3z"/>
+              <path d="M10 12h4"/>
+            </svg>
+          </div>
+          <div class="brand-text">
+            <h1 class="brand-title">TidyStage</h1>
+            <p class="brand-subtitle">Local Review Bundler</p>
+          </div>
+        </div>
+        <button id="btnCloseSidebar" class="icon-btn mobile-only" type="button" title="Close sidebar" aria-label="Close sidebar">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6 6 18M6 6l12 12"/></svg>
+        </button>
+      </div>
+
+      <div class="sidebar-scroll">
+        <!-- Quick Locations -->
+        <section class="nav-section" aria-label="Quick Locations">
+          <div class="nav-section-header">
+            <span class="nav-section-title">Quick Locations</span>
+          </div>
+          <ul id="quickLocationsList" class="nav-list"></ul>
+        </section>
+
+        <!-- Custom Folders -->
+        <section class="nav-section" aria-label="Custom Folders">
+          <div class="nav-section-header">
+            <span class="nav-section-title">Custom Folders</span>
+            <button id="btnAddFolderSidebar" class="text-action-btn" type="button" title="Add a local folder to sidebar">
+              <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 5v14M5 12h14"/></svg>
+              <span>Add</span>
+            </button>
+          </div>
+          <ul id="customRootsList" class="nav-list"></ul>
+          <button id="btnAddFolderEmpty" class="add-folder-pill" type="button">
+            <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg>
+            <span>Add Folder</span>
+          </button>
+        </section>
+      </div>
+
+      <!-- Pinned Review Bundle Card -->
+      <div id="bundleSidebarCard" class="bundle-card">
+        <div class="bundle-card-top">
+          <div class="bundle-card-title-row">
+            <span class="bundle-dot" aria-hidden="true"></span>
+            <span class="bundle-card-label">Review Bundle</span>
+          </div>
+          <button id="btnRevealBundleSidebar" class="icon-btn subtle" type="button" title="Open Review Bundle folder in your file manager" aria-label="Open Review Bundle folder in your file manager">
+            <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/>
+              <polyline points="15 3 21 3 21 9"/>
+              <line x1="10" y1="14" x2="21" y2="3"/>
+            </svg>
+          </button>
+        </div>
+
+        <div class="bundle-card-metrics">
+          <div class="bundle-metric-primary">
+            <span id="sidebarBundleSize" class="tabular">0 B</span>
+          </div>
+          <div class="bundle-metric-sub tabular" id="sidebarBundleCount">0 items staged</div>
+        </div>
+
+        <div id="sidebarBundleChips" class="bundle-chips"></div>
+
+        <button id="btnOpenBundleView" class="btn btn-stage btn-block" type="button">
+          <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 8v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8"/>
+            <path d="M23 3H1v5h22V3z"/>
+            <path d="M10 12h4"/>
+          </svg>
+          <span>Review Bundle</span>
+        </button>
+      </div>
+    </aside>
+
+    <div id="sidebarBackdrop" class="sidebar-backdrop hidden"></div>
+
+    <!-- Main Content Area -->
+    <div class="main-shell">
+      <!-- Top Header Bar -->
+      <header class="topbar">
+        <div class="topbar-left">
+          <button id="btnOpenSidebar" class="icon-btn mobile-only" type="button" title="Open sidebar" aria-label="Open sidebar">
+            <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12h18M3 6h18M3 18h18"/></svg>
+          </button>
+
+          <div class="nav-controls" id="browseNavControls">
+            <button id="btnUpLevel" class="icon-btn" type="button" title="Go up one folder" aria-label="Go up one folder" disabled>
+              <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="m18 15-6-6-6 6"/>
+              </svg>
+            </button>
+            <button id="btnRefresh" class="icon-btn" type="button" title="Refresh view (R)" aria-label="Refresh view">
+              <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M21 12a9 9 0 1 1-9-9c2.52 0 4.93 1 6.74 2.74L21 8"/>
+                <path d="M21 3v5h-5"/>
+              </svg>
+            </button>
+          </div>
+
+          <nav id="breadcrumbs" class="breadcrumbs" aria-label="Current location"></nav>
+        </div>
+
+        <div class="topbar-right">
+          <div class="safe-pill" title="TidyStage never permanently deletes files. Staged items are moved safely to your Review Bundle folder and can be restored with one click.">
+            <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+              <path d="m9 12 2 2 4-4"/>
+            </svg>
+            <span>Safe Mode · Zero Deletion</span>
+          </div>
+
+          <button id="btnOpenReviewFolderTop" class="btn btn-ghost btn-sm" type="button" title="Open the Review Bundle folder in your file manager">
+            <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/>
+            </svg>
+            <span class="hide-sm">Open Review Folder</span>
+          </button>
+
+          <button id="btnThemeToggle" class="icon-btn" type="button" title="Switch Dark / Light theme" aria-label="Switch Dark / Light theme">
+            <svg id="iconThemeSun" class="hidden" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/>
+            </svg>
+            <svg id="iconThemeMoon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/>
+            </svg>
+          </button>
+
+          <button id="btnOpenSettings" class="icon-btn" type="button" title="Settings" aria-label="Settings">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="3"/>
+              <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/>
+            </svg>
+          </button>
+        </div>
+      </header>
+
+      <!-- Browse / Screenshots Toolbar (hidden in Review Bundle view) -->
+      <section id="browseToolbar" class="toolbar" aria-label="View controls and filters">
+        <div class="toolbar-row toolbar-row-primary">
+          <!-- View Mode Segmented Control -->
+          <div class="segmented" role="tablist" aria-label="View mode">
+            <button id="modeList" class="segmented-btn active" type="button" role="tab" data-mode="list" aria-selected="true">
+              <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><line x1="3" y1="6" x2="3.01" y2="6"/><line x1="3" y1="12" x2="3.01" y2="12"/><line x1="3" y1="18" x2="3.01" y2="18"/></svg>
+              <span>List</span>
+            </button>
+            <button id="modeGallery" class="segmented-btn" type="button" role="tab" data-mode="gallery" aria-selected="false">
+              <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>
+              <span>Gallery</span>
+            </button>
+            <button id="modeTriage" class="segmented-btn" type="button" role="tab" data-mode="triage" aria-selected="false">
+              <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="4" width="16" height="16" rx="2"/><path d="M9 12h6"/><path d="M12 9v6"/></svg>
+              <span>Focus Triage</span>
+            </button>
+          </div>
+
+          <div class="toolbar-controls-right">
+            <!-- Live Search -->
+            <div class="search-field">
+              <svg class="search-icon" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+              <input id="searchInput" type="text" placeholder="Filter by name… (/)" autocomplete="off" spellcheck="false" />
+              <button id="btnClearSearch" class="search-clear hidden" type="button" aria-label="Clear search">
+                <svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M18 6 6 18M6 6l12 12"/></svg>
+              </button>
+            </div>
+
+            <!-- Sort Dropdown -->
+            <label class="select-wrap" aria-label="Sort items">
+              <span class="select-label">Sort</span>
+              <select id="sortSelect">
+                <option value="size:desc">Largest First</option>
+                <option value="mtime:desc">Newest First</option>
+                <option value="mtime:asc">Oldest First</option>
+                <option value="name:asc">Name A–Z</option>
+                <option value="kind:asc">Type</option>
+              </select>
+            </label>
+
+            <!-- Toggle Inspector Drawer -->
+            <button id="btnToggleInspector" class="icon-btn active" type="button" title="Toggle Inspector drawer" aria-label="Toggle Inspector drawer">
+              <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="3" y="3" width="18" height="18" rx="2"/>
+                <line x1="15" y1="3" x2="15" y2="21"/>
+              </svg>
+            </button>
+          </div>
+        </div>
+
+        <div class="toolbar-row toolbar-row-filters">
+          <div id="filterPills" class="filter-pills" role="group" aria-label="Filter by type">
+            <button class="filter-pill active" type="button" data-filter="all">All</button>
+            <button class="filter-pill" type="button" data-filter="folder">Folders</button>
+            <button class="filter-pill" type="button" data-filter="screenshot">Screenshots</button>
+            <button class="filter-pill" type="button" data-filter="image">Images</button>
+            <button class="filter-pill" type="button" data-filter="video">Videos</button>
+            <button class="filter-pill" type="button" data-filter="archive">Archives</button>
+            <button class="filter-pill" type="button" data-filter="large">Large (&gt;50 MB)</button>
+          </div>
+
+          <div class="toolbar-meta-right">
+            <label class="toggle-chip" title="Hide items you have already marked as Kept">
+              <input id="chkHideKept" type="checkbox" />
+              <span>Hide Kept</span>
+            </label>
+            <span id="dirStatsSummary" class="stats-summary tabular">Loading…</span>
+            <button id="btnSelectAllVisible" class="text-action-btn" type="button" title="Select all visible selectable items">Select All</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Workspace Body: Browse Views + Inspector OR Dedicated Review Bundle View -->
+      <main class="workspace">
+        <!-- Browse / Screenshots / Triage Container -->
+        <div id="browseWorkspace" class="browse-workspace">
+          <div id="contentPane" class="content-pane"></div>
+
+          <!-- Right Inspector Drawer -->
+          <aside id="inspectorDrawer" class="inspector-drawer" aria-label="Item Inspector">
+            <div class="inspector-header">
+              <span class="inspector-title">Inspector</span>
+              <button id="btnCloseInspector" class="icon-btn subtle" type="button" title="Collapse Inspector" aria-label="Collapse Inspector">
+                <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6 6 18M6 6l12 12"/></svg>
+              </button>
+            </div>
+            <div id="inspectorBody" class="inspector-body">
+              <div class="inspector-empty">
+                <p>Select any file or folder to inspect its preview, size, and contents.</p>
+              </div>
+            </div>
+          </aside>
+        </div>
+
+        <!-- Dedicated Review Bundle View -->
+        <section id="bundleWorkspace" class="bundle-workspace hidden" aria-label="Review Bundle Manager"></section>
+      </main>
+    </div>
+  </div>
+
+  <!-- Floating Multi-Select Action Bar -->
+  <div id="selectionBar" class="selection-bar hidden" role="region" aria-label="Selection actions">
+    <div class="selection-bar-info">
+      <span id="selectionCountBadge" class="selection-count tabular">0 selected</span>
+      <span id="selectionSizeText" class="selection-size tabular">0 B</span>
+    </div>
+    <div class="selection-bar-actions">
+      <button id="btnBatchBundle" class="btn btn-stage btn-sm" type="button">
+        <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 8v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8"/><path d="M23 3H1v5h22V3z"/><path d="M10 12h4"/></svg>
+        <span>Bundle Selected for Review</span>
+      </button>
+      <button id="btnBatchKeep" class="btn btn-safe btn-sm" type="button">
+        <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="20 6 9 17 4 12"/></svg>
+        <span>Mark Kept</span>
+      </button>
+      <button id="btnClearSelection" class="btn btn-ghost btn-sm" type="button">Clear</button>
+    </div>
+  </div>
+
+  <!-- QuickLook Lightbox Modal -->
+  <div id="quicklookModal" class="lightbox hidden" role="dialog" aria-modal="true" aria-label="QuickLook Preview">
+    <div class="lightbox-backdrop" data-close-lightbox></div>
+    <div class="lightbox-shell">
+      <header class="lightbox-header">
+        <div class="lightbox-title-group">
+          <h2 id="qlTitle" class="lightbox-title">Preview</h2>
+          <span id="qlMeta" class="lightbox-meta tabular"></span>
+        </div>
+        <div class="lightbox-header-actions">
+          <span id="qlCounter" class="lightbox-counter tabular"></span>
+          <button id="btnQlClose" class="icon-btn" type="button" title="Close (Esc)" aria-label="Close QuickLook">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6 6 18M6 6l12 12"/></svg>
+          </button>
+        </div>
+      </header>
+
+      <div class="lightbox-stage">
+        <button id="btnQlPrev" class="lightbox-nav prev" type="button" title="Previous (Left Arrow)" aria-label="Previous item">
+          <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2"><polyline points="15 18 9 12 15 6"/></svg>
+        </button>
+        <div id="qlMedia" class="lightbox-media"></div>
+        <button id="btnQlNext" class="lightbox-nav next" type="button" title="Next (Right Arrow)" aria-label="Next item">
+          <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"/></svg>
+        </button>
+      </div>
+
+      <footer class="lightbox-footer">
+        <div id="qlPath" class="lightbox-path mono"></div>
+        <div class="lightbox-actions">
+          <button id="btnQlReveal" class="btn btn-ghost btn-sm" type="button">Reveal in your file manager</button>
+          <button id="btnQlKeep" class="btn btn-safe btn-sm" type="button">
+            <span>Mark Kept</span>
+            <kbd>K</kbd>
+          </button>
+          <button id="btnQlBundle" class="btn btn-stage btn-sm" type="button">
+            <span>Bundle for Review</span>
+            <kbd>B</kbd>
+          </button>
+        </div>
+      </footer>
+    </div>
+  </div>
+
+  <!-- Add Custom Folder Modal -->
+  <div id="addFolderModal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="addFolderModalTitle">
+    <div class="modal-backdrop" data-close-modal="addFolderModal"></div>
+    <div class="modal-card">
+      <div class="modal-header">
+        <h2 id="addFolderModalTitle" class="modal-title">Add Custom Folder</h2>
+        <button class="icon-btn subtle" type="button" data-close-modal="addFolderModal" aria-label="Close">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6 6 18M6 6l12 12"/></svg>
+        </button>
+      </div>
+      <form id="addFolderForm" class="modal-body">
+        <p class="modal-desc">Pin any local directory to the sidebar for quick cleanup access.</p>
+        <label class="field">
+          <span class="field-label">Local folder path</span>
+          <input id="customFolderInput" type="text" placeholder="e.g. ~/Projects or ~/Documents/Work" autocomplete="off" spellcheck="false" required />
+        </label>
+        <div id="addCurrentFolderBox" class="quick-add-current hidden">
+          <div class="quick-add-info">
+            <span class="quick-add-label">Currently viewing</span>
+            <span id="addCurrentFolderPath" class="mono quick-add-path"></span>
+          </div>
+          <button id="btnAddCurrentFolder" class="btn btn-ghost btn-sm" type="button">Add Current Folder</button>
+        </div>
+        <div id="addFolderError" class="form-error hidden"></div>
+        <div class="modal-footer">
+          <button class="btn btn-ghost" type="button" data-close-modal="addFolderModal">Cancel</button>
+          <button class="btn btn-primary" type="submit">Add to Sidebar</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Settings Modal -->
+  <div id="settingsModal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="settingsModalTitle">
+    <div class="modal-backdrop" data-close-modal="settingsModal"></div>
+    <div class="modal-card modal-lg">
+      <div class="modal-header">
+        <h2 id="settingsModalTitle" class="modal-title">Settings &amp; Safety</h2>
+        <button class="icon-btn subtle" type="button" data-close-modal="settingsModal" aria-label="Close">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6 6 18M6 6l12 12"/></svg>
+        </button>
+      </div>
+      <form id="settingsForm" class="modal-body">
+        <label class="field">
+          <span class="field-label">Review Bundle Folder Path</span>
+          <input id="settingsBundleDir" type="text" class="mono" autocomplete="off" spellcheck="false" required />
+          <span class="field-hint">Items you bundle for review are safely moved inside categorized subfolders here. You decide when and if to delete this folder in your file manager.</span>
+        </label>
+
+        <label class="switch-row">
+          <div class="switch-text">
+            <span class="field-label">Show Hidden Files &amp; Folders</span>
+            <span class="field-hint">Display dotfiles such as <code>.env</code> or <code>.cache</code> while browsing directories.</span>
+          </div>
+          <input id="settingsShowHidden" type="checkbox" class="switch-input" />
+        </label>
+
+        <div class="safety-card">
+          <div class="safety-card-header">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg>
+            <span>Safety Guarantees</span>
+          </div>
+          <ul class="safety-list">
+            <li><strong>Zero Permanent Deletion:</strong> TidyStage never deletes or unlinks your files. Bundling only moves items into your Review Bundle folder.</li>
+            <li><strong>Protected Paths:</strong> System directories, top-level user folders (Home, Desktop, Downloads, Documents, Pictures, Movies), and the Review Bundle folder itself can never be bundled.</li>
+            <li><strong>One-Click Restore:</strong> Every bundled item records its exact original path so you can restore single files or the entire bundle anytime.</li>
+          </ul>
+        </div>
+
+        <div id="settingsError" class="form-error hidden"></div>
+
+        <div class="modal-footer">
+          <button class="btn btn-ghost" type="button" data-close-modal="settingsModal">Cancel</button>
+          <button class="btn btn-primary" type="submit">Save Settings</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Confirm Modal (e.g. Restore All) -->
+  <div id="confirmModal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="confirmModalTitle">
+    <div class="modal-backdrop" data-close-modal="confirmModal"></div>
+    <div class="modal-card modal-sm">
+      <div class="modal-header">
+        <h2 id="confirmModalTitle" class="modal-title">Confirm Action</h2>
+        <button class="icon-btn subtle" type="button" data-close-modal="confirmModal" aria-label="Close">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6 6 18M6 6l12 12"/></svg>
+        </button>
+      </div>
+      <div class="modal-body">
+        <p id="confirmModalMessage" class="modal-desc"></p>
+        <div class="modal-footer">
+          <button id="btnConfirmCancel" class="btn btn-ghost" type="button">Cancel</button>
+          <button id="btnConfirmOk" class="btn btn-safe" type="button">Confirm</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Stack (Undo & Notifications) -->
+  <div id="toastStack" class="toast-stack" aria-live="polite" aria-atomic="false"></div>
+
+  <script type="module" src="/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,13 @@
+{
+  "name": "folder-review-bundler",
+  "version": "1.0.0",
+  "description": "Local visual folder & screenshot triage app that safely bundles items into a review folder before manual deletion",
+  "type": "module",
+  "scripts": {
+    "start": "node src/backend/server.mjs",
+    "test": "node --test"
+  },
+  "engines": {
+    "node": ">=20.0.0"
+  }
+}

@@ -1,0 +1,23 @@
+*
+!/.gitignore
+!/README.md
+!/LICENSE
+!/package.json
+!/start.sh
+!/Start TidyStage.command
+!/src/
+!/src/backend/
+!/src/backend/*.mjs
+!/src/backend/qlthumb.swift
+!/tests/
+!/tests/*.test.mjs
+!/public/
+!/public/index.html
+!/public/app.js
+!/public/styles.css
+!/docs/
+!/docs/review.png
+!/docs/walkthrough.webm
+!/.github/
+!/.github/workflows/
+!/.github/workflows/test.yml
