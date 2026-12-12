@@ -79,7 +79,7 @@ function pathsEqual(a, b) {
 
 function safeRealpathSync(targetPath) {
   try {
-    return fs.realpathSync(targetPath);
+    return fs.realpathSync.native(targetPath);
   } catch {
     return null;
   }

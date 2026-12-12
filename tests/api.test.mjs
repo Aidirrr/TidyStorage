@@ -84,7 +84,7 @@ describe('Folder Review Bundler HTTP API', () => {
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ bundleDir: tempBundleDir, showHidden: false }),
     });
-    assert.equal(settingsRes.status, 200);
+    assert.equal(settingsRes.status, 200, await settingsRes.text());
   });
 
   after(async () => {
