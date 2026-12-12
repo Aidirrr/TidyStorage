@@ -1,5 +1,5 @@
 /**
- * TidyStage — Local Review Bundler Frontend
+ * TidyStorage — Local Review Bundler Frontend
  * Vanilla ES6 module · Zero external dependencies · 100% offline
  */
 
@@ -501,7 +501,7 @@ async function loadInitialData() {
       await openScreenshotsView();
     }
   } catch (err) {
-    state.error = err.message || 'Could not connect to TidyStage server.';
+    state.error = err.message || 'Could not connect to TidyStorage server.';
     renderContentPane();
     showToast({ title: 'Connection error', subtitle: state.error, tone: 'error' });
   }
@@ -1533,7 +1533,7 @@ function renderSizeCellHtml(item, maxBytes) {
 function renderBadgesHtml(item) {
   const badges = [];
   if (item.isBundleFolder) {
-    badges.push(`<span class="badge badge-review-folder" title="This is your TidyStage Review Bundle folder">Review Folder</span>`);
+    badges.push(`<span class="badge badge-review-folder" title="This is your TidyStorage Review Bundle folder">Review Folder</span>`);
   } else if (item.protected) {
     badges.push(`<span class="badge badge-protected" title="${escapeHtml(item.protectedReason || 'Protected path')}">Protected</span>`);
   }
@@ -2350,7 +2350,7 @@ function renderBundleView() {
       ${
         b.externalDeletedCount > 0
           ? `<div class="external-notice">
-               <span><strong>${b.externalDeletedCount}</strong> staged item${b.externalDeletedCount === 1 ? ' was' : 's were'} already removed externally outside TidyStage (e.g. via your file manager).</span>
+               <span><strong>${b.externalDeletedCount}</strong> staged item${b.externalDeletedCount === 1 ? ' was' : 's were'} already removed externally outside TidyStorage (e.g. via your file manager).</span>
                <button class="btn btn-ghost btn-sm" type="button" data-prune-missing>Clear Already-Deleted Entries</button>
              </div>`
           : ''

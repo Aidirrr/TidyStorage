@@ -234,15 +234,9 @@ kbd {
 }
 
 .brand-mark {
-  width: 32px;
-  height: 32px;
-  border-radius: 9px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  background: linear-gradient(135deg, rgba(78, 161, 255, 0.24), rgba(245, 158, 11, 0.24));
-  border: 1px solid var(--border-strong);
-  color: var(--text-primary);
+  width: 44px;
+  height: 44px;
+  object-fit: contain;
 }
 
 .brand-title {

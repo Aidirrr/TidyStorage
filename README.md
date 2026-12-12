@@ -1,12 +1,14 @@
-# <img src="docs/tidystorage-logo.png" width="64" align="absmiddle" alt=""> TidyStorage
+# <img src="public/tidystorage-logo.png" width="64" align="absmiddle" alt=""> TidyStorage
 
 **Tired of opening files one by one just to decide what to keep?**
 
 [![Platform tests](https://github.com/Aidirrr/TidyStorage/actions/workflows/test.yml/badge.svg)](https://github.com/Aidirrr/TidyStorage/actions/workflows/test.yml)
 
-TidyStage, the local app in this repository, gives you a place to put files you *might* delete. Browse your downloads, preview a file, and move it into a review bundle. Changed your mind? Restore it to its original folder.
+TidyStorage gives you a place to put files you *might* delete. Browse your downloads, preview a file, and move it into a review bundle. Changed your mind? Restore it to its original folder.
 
 ![Animated walkthrough showing Downloads, gallery view, and a staged item in the review bundle](docs/walkthrough.gif)
+
+[Watch the full-resolution walkthrough](docs/walkthrough.webm)
 
 ## Get started
 

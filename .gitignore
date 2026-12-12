@@ -4,7 +4,7 @@
 !/LICENSE
 !/package.json
 !/start.sh
-!/Start TidyStage.command
+!/Start TidyStorage.command
 !/src/
 !/src/backend/
 !/src/backend/*.mjs
@@ -29,4 +29,4 @@
 !/docs/settings.png
 !/docs/add-folder.png
 !/docs/walkthrough.gif
-!/docs/tidystorage-logo.png
+!/public/tidystorage-logo.png
