@@ -1,26 +1,31 @@
-# TidyStage · Folder Review Bundler
+# TidyStorage
 
-Review clutter in Downloads, Desktop, and other local folders. Keep the items you need and move the rest into a review folder. Restore an item if you change your mind. You control final deletion in your file manager.
+[![Platform tests](https://github.com/Aidirrr/TidyStorage/actions/workflows/test.yml/badge.svg)](https://github.com/Aidirrr/TidyStorage/actions/workflows/test.yml)
 
-![TidyStage showing sample downloads in list view](docs/review.png)
+TidyStage, the local app in this repository, gives you a place to put files you *might* delete. Browse your downloads, preview a file, and move it into a review bundle. Changed your mind? Restore it to its original folder.
 
-[Watch the nine-second walkthrough from Downloads to the review bundle](docs/walkthrough.webm)
+![Animated walkthrough showing Downloads, gallery view, and a staged item in the review bundle](docs/walkthrough.gif)
 
-## Run locally
+## Get started
 
-Install Node.js 22 or later on macOS, Windows, or Linux. Download and extract this repository into a writable folder. Open a terminal there and run:
+**Windows, macOS, and Linux** · Install Node.js 22 or later, extract the repository into a writable folder, and open a terminal there. In Windows Command Prompt, macOS Terminal, or a Linux shell, run:
 
 ```sh
 npm start
 ```
 
-Open **http://127.0.0.1:4789** in your browser. Press Ctrl+C in the terminal to stop. The app uses built-in Node modules and needs no dependency installation.
+Open **http://127.0.0.1:4789**. Press Ctrl+C in the terminal to stop. No dependency installation is needed.
 
-## Features
+The API and filesystem tests pass on all three platforms, including bundle and restore on Windows. The screenshots below were captured on macOS. HEIC conversion and Quick Look thumbnails use macOS services. [Cross-platform test results](https://github.com/Aidirrr/TidyStorage/actions/runs/48920803874)
 
-- Browse in list, gallery, or one-at-a-time triage view. Filter by type, inspect folder sizes, and preview supported media or text.
-- Mark items to keep, stage a selection, or restore individual items or the whole bundle. Restore handles filename collisions.
-- Add a folder under your home directory if your Downloads or Documents folder lives somewhere else. Open items’ locations in the desktop file manager. Linux uses `xdg-open`. HEIC conversion and Quick Look thumbnails use macOS services.
+## Features and screen tour
+
+| Browse | Review |
+| --- | --- |
+| **List and inspector** · Sort by name or size, filter by file type, and inspect a selection.<br><br>![Downloads in list view](docs/review.png) | **Gallery** · Compare thumbnails and stage or keep items from their cards.<br><br>![Gallery of sample downloads](docs/gallery.png) |
+| **Screenshots** · Find screenshots and recordings across supported locations in one view.<br><br>![Screenshots collection](docs/screenshots.png) | **Preview** · Open a larger image or read a text excerpt before deciding what to do.<br><br>![Preview of a Markdown file](docs/preview.png) |
+| **Triage** · Work through one item at a time and choose what to keep or stage.<br><br>![Single-item triage view](docs/triage.png) | **Review bundle** · Inspect staged items and restore one or all. Restore handles filename collisions.<br><br>![Review bundle with a staged file](docs/bundle.png) |
+| **Add custom folder** · Pin a frequently used folder under your home directory to the sidebar.<br><br>![Add custom folder dialog](docs/add-folder.png) | **Settings and safety** · Choose the review folder and control whether hidden items appear.<br><br>![Settings and safety dialog](docs/settings.png) |
 
 ## How it works
 
