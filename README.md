@@ -1,4 +1,6 @@
-# TidyStorage
+# <img src="docs/tidystorage-logo.png" width="64" align="absmiddle" alt=""> TidyStorage
+
+**Tired of opening files one by one just to decide what to keep?**
 
 [![Platform tests](https://github.com/Aidirrr/TidyStorage/actions/workflows/test.yml/badge.svg)](https://github.com/Aidirrr/TidyStorage/actions/workflows/test.yml)
 
@@ -52,3 +54,7 @@ The server binds to loopback and checks incoming hosts and browser origins. Loca
 `public/` contains the browser UI. `src/backend/` contains the HTTP server, scanner, path checks, configuration, and move/restore logic. Run `npm test` for the API and filesystem tests. GitHub Actions runs the suite on macOS, Windows, and Linux.
 
 Released under the [MIT License](LICENSE).
+
+## Contribute
+
+TidyStorage is open source. Feel free to contribute a fix, improve the docs, or share an idea in [GitHub Issues](https://github.com/Aidirrr/TidyStorage/issues). First-time contributors are welcome.
